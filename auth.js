@@ -5,7 +5,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 const DAYS=30*864e5,KEY="metroData",CHK="metroCheck";
 const box=document.createElement("div");
 box.style.cssText="position:fixed;inset:0;z-index:99999;background:#0f172a;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;font-family:sans-serif";
-box.innerHTML='<div style="width:100%;max-width:340px;text-align:center"><h2>Giriş</h2><div id="mf" hidden><input id="me" type="email" placeholder="E-poçt"><input id="mp" type="password" placeholder="Parol"><button id="mb">Daxil ol</button></div><p id="mm">Yüklənir...</p></div>';
+box.innerHTML='<div style="width:100%;max-width:340px;text-align:center"><img src="./icons/metro-logo-sheffaf.png" alt="Metro" style="width:140px;height:auto"><h2 style="font-size:20px;line-height:1.4">Bakı Metropoliteninə xoş gəlmisiniz.</h2><div id="mf" hidden><p>Login və parolu bilirsinizsə daxil edin.</p><input id="me" type="email" placeholder="E-poçt"><input id="mp" type="password" placeholder="Parol"><button id="mb">Daxil ol</button></div><p id="mm">Yüklənir...</p></div>';
 box.querySelectorAll("input,button").forEach(e=>e.style.cssText="width:100%;box-sizing:border-box;margin:6px 0;padding:14px;border-radius:10px;border:1px solid #475569;font-size:16px;"+(e.tagName=="BUTTON"?"background:#f97316;color:#fff":""));
 document.body.appendChild(box);
 const $=id=>box.querySelector("#"+id),msg=t=>$("mm").textContent=t;
