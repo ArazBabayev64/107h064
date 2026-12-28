@@ -42,7 +42,7 @@ async function sync(user){
  return d;
 }
 auth.onAuthStateChanged(async user=>{
- if(!user){$("mf").hidden=false;msg(sessionStorage.getItem("metroMsg")||"");sessionStorage.removeItem("metroMsg");return}
+ if(!user){$("mf").hidden=false;msg(sessionStorage.getItem("metroMsg")||"");return}
  $("mf").hidden=true;
  const d=load(),age=Date.now()-Number(localStorage.getItem(CHK)||0);
  if(d&&age>=0&&age<DAYS&&window.METRO_PAGE.every(i=>d.files[i]))run(d);
@@ -53,5 +53,5 @@ auth.onAuthStateChanged(async user=>{
   else if(!started)msg(e.message.startsWith("Suallar")?e.message:"İnternetə qoşulub səhifəni yeniləyin.");
  }
 });
-$("mb").onclick=()=>{msg("Yoxlanılır...");auth.signInWithEmailAndPassword($("me").value.trim(),$("mp").value).catch(e=>msg(e.code==="auth/network-request-failed"?"İnternet yoxdur.":e.code==="auth/user-disabled"?"Girişiniz bağlanıb.":"E-poçt və ya parol səhvdir."))};
+$("mb").onclick=()=>{sessionStorage.removeItem("metroMsg");msg("Yoxlanılır...");auth.signInWithEmailAndPassword($("me").value.trim(),$("mp").value).catch(e=>msg(e.code==="auth/network-request-failed"?"İnternet yoxdur.":e.code==="auth/user-disabled"?"Girişiniz bağlanıb.":"E-poçt və ya parol səhvdir."))};
 })();
