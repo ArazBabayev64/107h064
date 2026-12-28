@@ -16,9 +16,18 @@ function run(d){
  if(started)return;started=true;
  for(const id of window.METRO_PAGE){const s=document.createElement("script");s.textContent=d.files[id];document.body.appendChild(s);}
  box.remove();
+ const w=document.createElement("div");
+ w.style.cssText="position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden;opacity:.09;color:#888;font:16px sans-serif;line-height:90px;word-spacing:30px;transform:rotate(-25deg) scale(1.5)";
+ w.textContent=Array(150).fill(auth.currentUser.email).join(" ");
+ document.body.appendChild(w);
 }
 async function sync(user){
  await user.getIdToken(true);
+ let dev=localStorage.getItem("metroDev");
+ if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem("metroDev",dev)}
+ const ref=db.collection("devices").doc(user.uid),snap=await ref.get({source:"server"});
+ if(!snap.exists)await ref.set({id:dev,email:user.email});
+ else if(snap.data().id!==dev)throw{code:"device",message:""};
  const col=db.collection("app");
  const meta=(await col.doc("meta").get({source:"server"})).data();
  if(!meta)throw new Error("Suallar hələ bazaya yüklənməyib.");
@@ -33,12 +42,13 @@ async function sync(user){
  return d;
 }
 auth.onAuthStateChanged(async user=>{
- if(!user){$("mf").hidden=false;msg("");return}
+ if(!user){$("mf").hidden=false;msg(sessionStorage.getItem("metroMsg")||"");sessionStorage.removeItem("metroMsg");return}
  $("mf").hidden=true;
  const d=load(),age=Date.now()-Number(localStorage.getItem(CHK)||0);
  if(d&&age>=0&&age<DAYS&&window.METRO_PAGE.every(i=>d.files[i]))run(d);
  try{run(await sync(user))}
  catch(e){
+  if(e.code==="device"){wipe();sessionStorage.setItem("metroMsg","Bu hesab başqa cihaza bağlıdır.");await auth.signOut();location.reload();return}
   if(["auth/user-disabled","auth/user-token-expired","auth/user-not-found"].includes(e.code)){wipe();await auth.signOut();location.reload()}
   else if(!started)msg(e.message.startsWith("Suallar")?e.message:"İnternetə qoşulub səhifəni yeniləyin.");
  }
