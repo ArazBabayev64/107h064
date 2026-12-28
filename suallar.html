@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suallar</title>
+
+<style>
+:root{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --line:#475569;
+    --text:#f8fafc;
+    --soft:#94a3b8;
+    --acc:#f97316;
+    --num:#f87171;
+    --ok:#15803d;
+    --bad:#b91c1c;
+    --fs:13px;
+    color-scheme:dark
+}
+
+*{box-sizing:border-box}
+
+html{
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:var(--fs)/1.45 Roboto,system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column
+}
+
+header{
+    padding:20px 16px 16px;
+    border-bottom:4px solid var(--acc);
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:var(--bg)
+}
+
+.wrap{
+    max-width:700px;
+    margin:0 auto;
+    width:100%
+}
+
+h1{
+    font-size:1.6em;
+    font-weight:500;
+    margin:0 0 14px
+}
+
+main{
+    flex:1;
+    padding:20px 16px 32px;
+    max-width:700px;
+    width:100%;
+    margin:0 auto
+}
+
+.row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px
+}
+
+button,input,select{
+    font:inherit;
+    color:inherit
+}
+
+button{
+    background:none;
+    border:1.5px solid var(--line);
+    border-radius:30px;
+    padding:10px 15px;
+    cursor:pointer
+}
+
+header button{
+    border-color:#cbd5e1
+}
+
+header .on{
+    background:#fff;
+    color:#0f172a
+}
+
+.chip.on{
+    background:var(--acc);
+    border-color:var(--acc)
+}
+
+input{
+    flex:1;
+    min-width:0;
+    border:0;
+    border-radius:18px;
+    padding:14px 18px;
+    background:#fff;
+    color:#0f172a
+}
+
+.filter-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px 16px;
+    margin-bottom:14px
+}
+
+.filter-label{
+    display:block;
+    font-size:.82em;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--soft);
+    margin-bottom:8px;
+    font-weight:600
+}
+
+select.cat-select{
+    width:100%;
+    appearance:none;
+    -webkit-appearance:none;
+    background-color:var(--bg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 16px center;
+    border:1.5px solid var(--line);
+    border-radius:16px;
+    padding:13px 44px 13px 16px;
+    color:var(--text);
+    cursor:pointer
+}
+
+select.cat-select:focus{
+    outline:none;
+    border-color:var(--acc)
+}
+
+.soft{color:var(--soft)}
+
+.q{
+    background:var(--card);
+    border-left:5px solid var(--acc);
+    border-radius:18px;
+    margin-bottom:14px
+}
+
+.q summary{
+    list-style:none;
+    display:flex;
+    gap:10px;
+    padding:18px;
+    cursor:pointer
+}
+
+.q summary::after{
+    content:"▼";
+    margin-left:auto;
+    font-size:.8em
+}
+
+.q[open] summary::after{content:"▲"}
+
+.q b{
+    color:var(--num);
+    font-weight:500
+}
+
+.cat-tag{
+    display:inline-block;
+    margin:0 14px 8px;
+    padding:3px 10px;
+    border-radius:999px;
+    background:#0f172a;
+    border:1px solid var(--line);
+    color:var(--soft);
+    font-size:.78em
+}
+
+.v{
+    margin:0 14px 10px;
+    padding:10px 14px;
+    border-radius:12px;
+    border:1px solid var(--line)
+}
+
+.q .v:last-child{margin-bottom:0}
+.q[open]{padding-bottom:14px}
+
+.ok{
+    background:var(--ok)!important;
+    border-color:var(--ok)!important
+}
+
+.main{
+    background:var(--acc);
+    border-color:var(--acc);
+    width:100%;
+    padding:14px
+}
+
+button:disabled{opacity:.45}
+
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+      <h1 style="display:flex;align-items:center;gap:12px"><img src="./icons/metro-logo-sheffaf.png" alt="Metro loqosu" style="width:56px;height:auto">"Bakı Metropoliteni" QSC</h1>
+
+    <div class="row" style="flex-wrap:nowrap">
+        <input
+            id="find"
+            type="search"
+            placeholder="Axtar: sürət, tunel, svetofor, ABMN..."
+            aria-label="Axtar"
+        >
+        <button id="minus">A−</button>
+        <button id="plus">A+</button>
+    </div>
+
+    <nav>
+        <a href="./index.html">Ana Səhifə</a>
+        <a href="./suallar.html" class="on">Suallar</a>
+        <a href="./viktorina.html">Viktorina</a>
+        <a href="./movzular.html">Mövzular</a>
+        <a href="./xerite.html">Xəritə</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<script src="./footer.js"></script>
+<script>window.METRO_PAGE=["data-it.js", "data-tunel.js", "data-tiq.js", "data-manevr.js", "data-istifade.js", "data-hspn.js", "data-abmn.js", "data-elektrik.js", "suallar-0.js"];</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="./auth.js"></script>
+</body>
+</html>

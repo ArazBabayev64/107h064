@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<title>Haqqımızda — "Bakı Metropoliteni" QSC</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:13px;color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.55 Roboto,system-ui,sans-serif;display:flex;flex-direction:column;
+  min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);position:sticky;top:0;z-index:30;background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 14px}
+main{flex:1;padding:20px 16px 32px;width:100%}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+.card{background:var(--card);border-left:5px solid var(--acc);border-radius:18px;padding:20px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card h2{font-size:1.2em;margin:0;color:var(--acc)}
+.card p{margin:0 0 10px;color:var(--text)}
+.card p:last-child{margin-bottom:0}
+.soft{color:var(--soft);font-size:.9em}
+a.mail{color:#f97316;text-decoration:none;font-weight:600}
+button.music-btn{background:none;border:1.5px solid #cbd5e1;border-radius:30px;padding:7px 14px;color:inherit;font:inherit;font-size:.85em;font-weight:600;cursor:pointer;white-space:nowrap}
+button.music-btn.on{background:#fff;color:#0f172a;border-color:#fff}
+details.card{padding:0;overflow:hidden}
+details.card summary{list-style:none;display:flex;align-items:center;gap:10px;padding:20px;cursor:pointer;font-size:1.2em;font-weight:600;color:var(--acc)}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"▼";margin-left:auto;font-size:.75em;color:var(--soft)}
+details.card[open] summary::after{content:"▲"}
+details.card .body{padding:0 20px 20px}
+.music-row{display:flex;justify-content:flex-end;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 style="display:flex;align-items:center;gap:12px"><img src="./icons/metro-logo-sheffaf.png" alt="Metro loqosu" style="width:56px;height:auto">"Bakı Metropoliteni" QSC</h1>
+    <nav>
+      <a href="./index.html">Ana Səhifə</a>
+      <a href="./suallar.html">Suallar</a>
+      <a href="./viktorina.html">Viktorina</a>
+      <a href="./movzular.html">Mövzular</a>
+      <a href="./xerite.html">Xəritə</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="music-row"><button id="musicBtn" class="music-btn" type="button" aria-pressed="false">🔇 Musiqi: Off</button></div>
+    <details class="card">
+      <summary>Tətbiq Haqqında</summary>
+      <div class="body">
+      <p>Burada test sualları, taymerli viktorina rejimi, mövzu üzrə qaydalar və Bakı Metrosunun xətt xəritəsi bir yerdə toplanıb.</p>
+      <p class="soft">Bu tətbiq işarəvermə, texniki istismar qaydaları, manevr işləri və elektrik təhlükəsizliyi üzrə bilikləri rahat öyrənmək və təkrarlamaq üçün hazırlanıb. Versiya: 12.12.2026</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Hazırlayanlar Haqqında</summary>
+      <div class="body">
+        <p><strong>Tətbiqi Hazırlayan:</strong> Araz Babayev — "Bakı Metropoliteni" QSC, <strong>Avtovağzal</strong> stansiyasının əməkdaşı.</p>
+        <p><strong>Sualları Tərtib Etdilər:</strong> Müstəcəb Qurbanov | Nəsiman Səttarov</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>Əlaqə</summary>
+      <div class="body">
+      <p>Təklif, İrad və Suallar üçün: <a class="mail" href="mailto:107H@mail.ru">107H@mail.ru</a></p>
+      <p>WhatsApp: <a class="mail" href="https://wa.me/994508060464" target="_blank" rel="noopener">+994 50 806 04 64</a></p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<audio id="bgMusic" src="./audio/about.mp3" loop preload="none"></audio>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function syncMusicUI(isOn) {
+  musicBtn.classList.toggle("on", isOn);
+  musicBtn.setAttribute("aria-pressed", String(isOn));
+  musicBtn.textContent = isOn ? "🔊 Musiqi: On" : "🔇 Musiqi: Off";
+}
+
+function stopMusic(resetTime = false) {
+  bgMusic.pause();
+  if (resetTime) bgMusic.currentTime = 0;
+  syncMusicUI(false);
+}
+
+musicBtn.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  if (!bgMusic.paused) {
+    stopMusic(true);
+    return;
+  }
+  try {
+    await bgMusic.play();
+    syncMusicUI(true);
+  } catch (e) {
+    syncMusicUI(false);
+  }
+});
+
+bgMusic.addEventListener("pause", () => {
+  if (bgMusic.ended) syncMusicUI(false);
+});
+
+window.addEventListener("pagehide", () => stopMusic(false));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopMusic(false);
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+}
+</script>
+</body>
+</html>

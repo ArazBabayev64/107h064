@@ -1,0 +1,17 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yükləmə</title></head><body style="font-family:sans-serif;padding:20px"><h3>Sualları bazaya yüklə (admin)</h3><p><input id="e" type="email" placeholder="Admin e-poçtu"></p><p><input id="p" type="password" placeholder="Parol"></p><p>metro-data.json faylı:<br><input id="f" type="file"></p><button id="b">Yüklə</button><p id="m"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyC-Lnj4t2-WoxOlAP6aWNFzQERdpJJuinM",authDomain:"arazbabayev064.firebaseapp.com",projectId:"arazbabayev064",storageBucket:"arazbabayev064.firebasestorage.app",messagingSenderId:"795235132734",appId:"1:795235132734:web:47d69d309a033990d1b86f"};
+firebase.initializeApp(CFG);
+const $=i=>document.getElementById(i);
+$("b").onclick=async()=>{try{
+ $("m").textContent="Yüklənir...";
+ await firebase.auth().signInWithEmailAndPassword($("e").value.trim(),$("p").value);
+ const d=JSON.parse(await $("f").files[0].text()),col=firebase.firestore().collection("app");
+ for(const [id,code] of Object.entries(d.files))await col.doc(id).set({code});
+ await col.doc("meta").set({v:d.v});
+ $("m").textContent="Hazırdır ✅";
+}catch(x){$("m").textContent="Xəta: "+x.message}};
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viktorina</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--num:#f87171;--ok:#15803d;--bad:#b91c1c;--fs:13px;color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);position:sticky;top:0;z-index:30;background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 14px}
+main{flex:1;padding:20px 16px 32px;max-width:700px;width:100%;margin:0 auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1.5px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer}
+header button{border-color:#cbd5e1}
+header .on{background:#fff;color:#0f172a}
+input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;background:#fff;color:#0f172a}
+.soft{color:var(--soft)}
+.ok{background:var(--ok)!important;border-color:var(--ok)!important}
+.bad{background:var(--bad)!important;border-color:var(--bad)!important}
+.opt{display:block;width:100%;text-align:left;border-radius:14px;margin-bottom:10px}
+.opt:disabled{opacity:1;cursor:default}
+.stat{display:flex;justify-content:space-between;margin-bottom:14px}
+.main{background:var(--acc);border-color:var(--acc);width:100%;padding:14px}
+.card{background:var(--card);border-left:5px solid var(--acc);border-radius:22px;padding:18px}.card h2{font-size:1.25em;margin:0}.card .stat{gap:8px;align-items:center}.two,.four{display:grid;gap:8px;grid-template-columns:1fr 1fr}.four{grid-template-columns:repeat(4,1fr)}.four button{padding:10px 2px;border-radius:14px}.box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}.big{color:var(--acc);font-size:1.6em}.rank{color:#4ade80;font-size:1.2em}.cap{letter-spacing:.08em;margin:20px 0 8px}select{width:100%;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--acc);border-radius:16px;padding:14px}.sel{border-color:var(--acc);background:#7c2d12}.mode{display:block;width:100%;text-align:left;border-radius:16px;padding:16px;margin-top:14px}.mode span{display:block}button:disabled:not(.opt){opacity:.45}.card>.main,.card>button{margin-top:8px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 style="display:flex;align-items:center;gap:12px"><img src="./icons/metro-logo-sheffaf.png" alt="Metro loqosu" style="width:56px;height:auto">"Bakı Metropoliteni" QSC</h1>
+    <div class="row" style="flex-wrap:nowrap"><input id="find" type="search" placeholder="Axtar: sürət, tunel, elektrik, svetofor, ABMN..." aria-label="Axtar"><button id="minus">A−</button><button id="plus">A+</button></div>
+    <nav><a href="./index.html">Ana Səhifə</a><a href="./suallar.html">Suallar</a><a href="./viktorina.html" class="on">Viktorina</a><a href="./movzular.html">Mövzular</a><a href="./xerite.html">Xəritə</a></nav>
+  </div>
+</header>
+<main id="main"></main>
+
+<script src="./footer.js"></script>
+<script>window.METRO_PAGE=["data-it.js", "data-tunel.js", "data-tiq.js", "data-manevr.js", "data-istifade.js", "data-hspn.js", "data-abmn.js", "data-elektrik.js", "viktorina-0.js"];</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="./auth.js"></script>
+</body>
+</html>
