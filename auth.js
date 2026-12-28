@@ -17,7 +17,7 @@ function run(d){
  for(const id of window.METRO_PAGE){const s=document.createElement("script");s.textContent=d.files[id];document.body.appendChild(s);}
  box.remove();
  const w=document.createElement("div");
- w.style.cssText="position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden;opacity:.09;color:#888;font:16px sans-serif;line-height:90px;word-spacing:30px;transform:rotate(-25deg) scale(1.5)";
+ w.style.cssText="position:fixed;inset:0;z-index:99998;pointer-events:none;overflow:hidden;opacity:.04;color:#888;font:16px sans-serif;line-height:140px;word-spacing:30px;transform:rotate(-25deg) scale(1.5)";
  w.textContent=Array(150).fill(auth.currentUser.email).join(" ");
  document.body.appendChild(w);
 }
